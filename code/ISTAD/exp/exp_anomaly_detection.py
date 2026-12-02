@@ -2471,7 +2471,10 @@ class Exp_Anomaly_Detection(Exp_Basic):
             },
         )
 
-        f = open("result_anomaly_detection.txt", 'a')
+        summary_path = 'result_anomaly_detection.txt'
+        if 'ISTAD_RESULT_ROOT' in os.environ:
+            summary_path = os.path.join(folder_path, summary_path)
+        f = open(summary_path, 'a')
         f.write(setting + "  \n")
         f.write("Percentile Threshold Method:\n")
         f.write("Accuracy : {:0.4f}, Precision : {:0.4f}, Recall : {:0.4f}, F-score : {:0.4f} ".format(
