@@ -1,6 +1,12 @@
-/checkpoints/
-/analysis/istad_perfeat/*.npz
-/analysis/ISTAD_R1_full_verification_20260913.tar.gz
+.DS_Store
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+/dataset/
+/datasets/
+/runs/
+/checkpoints/
+/code/ISTAD/checkpoints/
+/code/ISTAD/test_results/
+/code/ISTAD/result_anomaly_detection.txt

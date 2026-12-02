@@ -64,13 +64,18 @@ project_dir="$(cd "${script_dir}/../.." && pwd)"
 workspace_dir="$(cd "${project_dir}/../../.." && pwd)"
 data_root="${ISTAD_DATA_ROOT:-${workspace_dir}/ISTAD/dataset}"
 checkpoint_root="${ISTAD_CHECKPOINT_ROOT:-${project_dir}/../../checkpoints/ISTAD_v4_hgat_integrated}"
+device_args=(--gpu 0)
+if [[ "${gpu}" == cpu ]]; then
+  gpu=""
+  device_args+=(--no_use_gpu)
+fi
 
 cd "${project_dir}"
 CUDA_VISIBLE_DEVICES="${gpu}" python -u run.py \
   --task_name anomaly_detection --is_training "${is_training}" \
   --root_path "${data_root}/${data_dir}" --checkpoints "${checkpoint_root}" \
   --model_id "${model_id}" --model ISTAD --data "${data_name}" --features M \
-  --seq_len "${seq_len}" --enc_in "${channels}" --c_out "${channels}" --gpu 0 \
+  --seq_len "${seq_len}" --enc_in "${channels}" --c_out "${channels}" "${device_args[@]}" \
   --istad_recon_type pointwise --istad_recon_hid_dim 32 \
   --istad_branch_mode hgat --istad_spatial_type lite --istad_hgat_rank 8 \
   --istad_hgat_projection "${hgat_projection}" \
